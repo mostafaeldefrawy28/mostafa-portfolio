@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostafa ElDefrawy — Cloud &amp; DevOps Engineer</title>
+<meta name="description" content="Cloud &amp; DevOps Engineer in Cairo, Egypt. AWS, Azure, Kubernetes, Terraform, CI/CD and GitOps. Production-style DevSecOps platforms, infrastructure automation and observability.">
+<meta name="author" content="Mostafa ElDefrawy">
+<meta property="og:title" content="Mostafa ElDefrawy — Cloud &amp; DevOps Engineer">
+<meta property="og:description" content="AWS, Azure, Kubernetes, Terraform, CI/CD and GitOps. Production-style DevSecOps platforms and infrastructure automation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpath d='M20 44V20l24 24V20' stroke='%232dd4bf' stroke-width='5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070a0f;
+    --bg-2:#0a0f16;
+    --panel:#0d141d;
+    --panel-2:#111a25;
+    --line:rgba(255,255,255,.09);
+    --line-soft:rgba(255,255,255,.055);
+    --text:#e8eef5;
+    --muted:#93a3b4;
+    --muted-2:#6f8091;
+    --accent:#2dd4bf;
+    --accent-dim:rgba(45,212,191,.12);
+    --accent-line:rgba(45,212,191,.35);
+    --blue:#7aa2ff;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --radius:14px;
+    --max:1080px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html:focus-within{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(900px 520px at 12% -8%,rgba(45,212,191,.13),transparent 70%),
+      radial-gradient(760px 480px at 88% 2%,rgba(122,162,255,.10),transparent 70%);
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(1000px 600px at 50% 0%,#000 20%,transparent 85%);
+    -webkit-mask-image:radial-gradient(1000px 600px at 50% 0%,#000 20%,transparent 85%);
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  ul{padding:0;list-style:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(7,10,15,.72);
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-.01em;font-size:15px}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(45,212,191,.22),rgba(45,212,191,.05));
+    border:1px solid var(--accent-line);
+    color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:700;
+  }
+  .nav{display:flex;align-items:center;gap:26px}
+  .nav a{font-size:14px;color:var(--muted);transition:color .18s ease}
+  .nav a:hover{color:var(--text)}
+  .nav .nav-cta{
+    color:var(--accent);border:1px solid var(--accent-line);
+    padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;
+    background:var(--accent-dim);
+  }
+  .nav .nav-cta:hover{color:#062a26;background:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:82px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;background:rgba(255,255,255,.02);margin-bottom:26px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(45,212,191,.14)}
+  h1{
+    font-size:clamp(2.5rem,6vw,4.15rem);
+    line-height:1.02;letter-spacing:-.035em;font-weight:700;margin-bottom:14px;
+  }
+  h1 .thin{display:block;color:var(--muted-2);font-weight:600}
+  .role{
+    font-family:var(--mono);font-size:clamp(.82rem,1.5vw,.95rem);
+    color:var(--accent);letter-spacing:.02em;margin-bottom:22px;
+  }
+  .lede{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--muted);max-width:56ch}
+  .lede strong{color:var(--text);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 20px;border-radius:10px;font-size:14.5px;font-weight:600;
+    border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03);
+    transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+  .btn-primary{background:var(--accent);color:#04231f;border-color:var(--accent)}
+  .btn-primary:hover{background:#5ee7d5;border-color:#5ee7d5;color:#04231f}
+  .btn svg{width:16px;height:16px;flex:none}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-family:var(--mono);font-size:12.5px;color:var(--muted-2)}
+  .hero-meta a{color:var(--muted-2)}
+  .hero-meta a:hover{color:var(--accent)}
+
+  /* terminal card */
+  .term{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 26px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);
+    overflow:hidden;
+  }
+  .term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.015)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#2a3644;display:block}
+  .term-bar span{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted-2);letter-spacing:.04em}
+  .term-body{padding:18px 18px 22px;font-family:var(--mono);font-size:12.6px;line-height:1.95;color:var(--muted)}
+  .term-body .cmd{color:var(--accent)}
+  .term-body .out{color:var(--text)}
+  .term-body .dim{color:var(--muted-2)}
+  .caret{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:-2px;animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.caret{animation:none}}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;position:relative;z-index:1}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+  .sec-head h2{font-size:clamp(1.4rem,2.6vw,1.75rem);letter-spacing:-.02em;font-weight:650}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-intro{color:var(--muted);max-width:70ch;margin:-18px 0 34px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:44px}
+  .about-grid p{color:var(--muted);margin-bottom:16px}
+  .about-grid p:last-child{margin-bottom:0}
+  .facts{background:rgba(255,255,255,.02);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px}
+  .fact{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+  .fact:last-child{border-bottom:0;padding-bottom:0}
+  .fact:first-child{padding-top:0}
+  .fact dt{color:var(--muted-2);font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+  .fact dd{margin:0;text-align:right;color:var(--text);font-weight:500}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .skill-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px 22px;
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .skill-card:hover{border-color:var(--line);background:rgba(255,255,255,.045)}
+  .skill-card h3{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    font-size:12.8px;color:#cfdae6;background:rgba(255,255,255,.045);
+    border:1px solid var(--line-soft);border-radius:6px;padding:3.5px 9px;
+    white-space:nowrap;
+  }
+
+  /* projects */
+  .projects{display:grid;gap:18px}
+  .proj{
+    border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));
+    padding:26px 26px 22px;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .proj:hover{border-color:rgba(45,212,191,.28);transform:translateY(-2px)}
+  .proj-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:6px}
+  .proj h3{font-size:1.16rem;letter-spacing:-.015em;font-weight:650}
+  .proj .when{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-left:auto;white-space:nowrap}
+  .stack{font-family:var(--mono);font-size:12px;color:var(--accent);opacity:.85;margin-bottom:16px}
+  .proj ul{display:grid;gap:9px;margin-bottom:20px}
+  .proj li{position:relative;padding-left:18px;color:var(--muted);font-size:14.6px}
+  .proj li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:1px;background:var(--accent-line);transform:rotate(45deg)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{
+    background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.16);
+    border-radius:9px;padding:9px 14px;min-width:118px;
+  }
+  .stat b{display:block;font-family:var(--mono);font-size:15px;color:var(--accent);letter-spacing:-.01em;line-height:1.35}
+  .stat span{display:block;font-size:11.5px;color:var(--muted-2);letter-spacing:.02em;margin-top:2px}
+
+  /* experience */
+  .job{
+    border-left:2px solid rgba(45,212,191,.3);padding:2px 0 2px 26px;position:relative;
+  }
+  .job::before{
+    content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);
+  }
+  .job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:4px}
+  .job h3{font-size:1.1rem;font-weight:650;letter-spacing:-.01em}
+  .job .org{color:var(--accent);font-size:14.5px}
+  .job .when{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-left:auto;white-space:nowrap}
+  .job .where{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-bottom:16px}
+  .job ul{display:grid;gap:9px}
+  .job li{position:relative;padding-left:18px;color:var(--muted);font-size:14.6px}
+  .job li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:1px;background:var(--accent-line);transform:rotate(45deg)}
+
+  /* education / certs */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));
+  }
+  .card .when{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-bottom:10px;letter-spacing:.03em}
+  .card h3{font-size:1.02rem;font-weight:650;letter-spacing:-.01em;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:14px}
+  .card .tagline{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+  .card + .card{margin-top:18px}
+
+  /* contact */
+  .contact{
+    border:1px solid var(--line);border-radius:20px;padding:52px 44px;
+    background:
+      radial-gradient(700px 300px at 15% 0%,rgba(45,212,191,.11),transparent 70%),
+      linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+    text-align:center;
+  }
+  .contact h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 28px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .contact-links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--muted-2)}
+  .contact-links a:hover{color:var(--accent)}
+
+  footer{border-top:1px solid var(--line-soft);padding:26px 0 40px;margin-top:20px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted-2);font-family:var(--mono)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero{padding:56px 0 44px}
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .term{max-width:520px}
+    .about-grid{grid-template-columns:1fr;gap:28px}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav a:not(.nav-cta){display:none}
+    .wrap{padding:0 20px}
+    section{padding:48px 0}
+    .sec-head{margin-bottom:26px}
+    .skill-grid{grid-template-columns:1fr}
+    .proj{padding:22px 20px 20px}
+    .proj .when,.job .when{margin-left:0;flex-basis:100%}
+    .contact{padding:38px 22px;border-radius:16px}
+    .hero-meta{gap:6px 16px;font-size:12px}
+    .stat{flex:1 1 calc(50% - 10px);min-width:0}
+    .term-body{font-size:12px;padding:16px 15px 20px}
+    footer .wrap{justify-content:flex-start}
+  }
+  @media (max-width:420px){
+    h1{font-size:2.15rem}
+    .btn{padding:10px 16px;font-size:14px}
+  }
+  @media (max-width:520px){
+    .hero-actions{gap:10px}
+    .hero-actions .btn-primary{flex:1 1 100%;justify-content:center}
+    .hero-actions .btn:not(.btn-primary){flex:1 1 calc(50% - 5px);justify-content:center}
+    .hero-meta{gap:4px 0;flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">ME</span>
+      <span>Mostafa ElDefrawy</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Cairo, Egypt · Open to remote</span>
+        <h1>Mostafa<span class="thin">ElDefrawy</span></h1>
+        <p class="role">Cloud &amp; DevOps Engineer&nbsp;· AWS&nbsp;· Azure&nbsp;· Kubernetes&nbsp;· Terraform&nbsp;· CI/CD&nbsp;· GitOps</p>
+        <p class="lede">
+          I build and validate cloud-native <strong>DevSecOps platforms</strong> end to end: Terraform-provisioned
+          infrastructure, GitOps delivery on Kubernetes, and the observability to prove it actually works.
+          One year of hands-on freelance and project work across AWS and Azure.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:Mostafa.ElDefrawy28@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+            Email me
+          </a>
+          <a class="btn" href="https://github.com/devo1422" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://gitlab.com/defo14" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 21.4 3.7-11.4H8.3L12 21.4Z"/><path d="M12 21.4 8.3 10H3.1L12 21.4Zm0 0L15.7 10h5.2L12 21.4Z" opacity=".62"/><path d="m3.1 10-.02.06c-.6 1.85.06 3.83 1.66 4.94L12 21.4 3.1 10Zm17.8 0 .02.06c.6 1.85-.06 3.83-1.66 4.94L12 21.4 20.9 10Z" opacity=".4"/><path d="M3.1 10h5.2L6.1 3.2c-.1-.28-.5-.28-.6 0L3.1 10Zm12.6 0h5.2l-2.4-6.8c-.1-.28-.5-.28-.6 0L15.7 10Z" opacity=".8"/></svg>
+            GitLab
+          </a>
+        </div>
+        <div class="hero-meta">
+          <a href="mailto:Mostafa.ElDefrawy28@gmail.com">Mostafa.ElDefrawy28@gmail.com</a>
+          <a href="tel:+201554094009">+20 155 409 4009</a>
+          <a href="https://www.linkedin.com/in/mostafaeldefrawy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>bash — 80×24</span></div>
+        <div class="term-body">
+          <div><span class="cmd">$</span> whoami</div>
+          <div class="out">cloud-devops-engineer</div>
+          <div><span class="cmd">$</span> cat focus.txt</div>
+          <div class="out">AWS · Azure · Kubernetes · Terraform</div>
+          <div class="out">CI/CD · GitOps · Observability</div>
+          <div><span class="cmd">$</span> ./validate.sh --local</div>
+          <div class="out">42 tests passed <span class="dim">· 0 errors</span></div>
+          <div><span class="cmd">$</span> <span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>About</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>
+            Cloud &amp; DevOps Engineer with 1+ years of hands-on freelance and project experience in AWS, Azure,
+            Kubernetes, Terraform, Ansible, CI/CD, GitOps, Linux and observability. I build and locally validate
+            cloud-native DevSecOps platforms with Docker, Kubernetes and EKS/AKS environments, GitHub Actions,
+            GitLab CI/CD, Jenkins, Argo CD, Prometheus and Grafana.
+          </p>
+          <p>
+            My strength is infrastructure automation plus the unglamorous part: deployment troubleshooting, failure
+            testing and production-style operational practice. I test what I build — schema migrations, database outage
+            recovery, Kubernetes failure scenarios, container vulnerability remediation — and write the runbooks that
+            make it repeatable.
+          </p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Based in</dt><dd>Cairo, Egypt</dd></div>
+          <div class="fact"><dt>Availability</dt><dd>Open to remote</dd></div>
+          <div class="fact"><dt>Focus</dt><dd>Cloud &amp; DevOps</dd></div>
+          <div class="fact"><dt>Education</dt><dd>B.Sc. Artificial Intelligence</dd></div>
+          <div class="fact"><dt>Certificate</dt><dd>DevOps Engineering, Route Academy</dd></div>
+          <div class="fact"><dt>Languages</dt><dd>Arabic (native) · English (fluent)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Technical skills</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3>Cloud</h3>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">EKS</span><span class="chip">EC2</span>
+            <span class="chip">ECS Fargate</span><span class="chip">ECR</span><span class="chip">RDS</span>
+            <span class="chip">VPC</span><span class="chip">IAM</span><span class="chip">IAM Roles</span>
+            <span class="chip">Security Groups</span><span class="chip">ALB</span><span class="chip">S3</span>
+            <span class="chip">CloudWatch</span><span class="chip">LocalStack</span>
+            <span class="chip">Azure AKS</span><span class="chip">ACR</span><span class="chip">VNet</span>
+            <span class="chip">NSG</span><span class="chip">Key Vault</span><span class="chip">Azure Monitor</span>
+            <span class="chip">Log Analytics</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Containers &amp; Orchestration</h3>
+          <div class="chips">
+            <span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Kubernetes</span>
+            <span class="chip">Helm</span><span class="chip">Kustomize</span><span class="chip">Argo CD</span>
+            <span class="chip">HPA</span><span class="chip">PDB</span><span class="chip">RBAC</span>
+            <span class="chip">Ingress</span><span class="chip">NetworkPolicy</span>
+            <span class="chip">ServiceMonitor</span><span class="chip">External Secrets Operator</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>IaC &amp; Automation</h3>
+          <div class="chips">
+            <span class="chip">Terraform</span><span class="chip">Terraform Modules</span>
+            <span class="chip">Remote State</span><span class="chip">Ansible</span><span class="chip">Bash</span>
+            <span class="chip">Python</span><span class="chip">Vagrant</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>CI/CD</h3>
+          <div class="chips">
+            <span class="chip">GitHub Actions</span><span class="chip">GitLab CI/CD</span><span class="chip">Jenkins</span>
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span>
+            <span class="chip">OIDC / Federated Auth</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Observability</h3>
+          <div class="chips">
+            <span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span>
+            <span class="chip">Loki</span><span class="chip">ELK</span><span class="chip">Fluent Bit</span>
+            <span class="chip">CloudWatch</span><span class="chip">Azure Monitor</span><span class="chip">k6</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Security</h3>
+          <div class="chips">
+            <span class="chip">Trivy</span><span class="chip">SonarQube</span><span class="chip">Kubesec</span>
+            <span class="chip">AWS Secrets Manager</span><span class="chip">Kubernetes Secrets</span>
+            <span class="chip">Least-privilege access</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Systems, Networking &amp; Operations</h3>
+          <div class="chips">
+            <span class="chip">Linux</span><span class="chip">Ubuntu</span><span class="chip">Nginx</span>
+            <span class="chip">SSH</span><span class="chip">systemd</span><span class="chip">journalctl</span>
+            <span class="chip">DNS</span><span class="chip">TCP/IP</span><span class="chip">HTTP/HTTPS</span>
+            <span class="chip">TLS</span><span class="chip">Firewalls</span><span class="chip">Load balancing</span>
+            <span class="chip">Runbooks</span><span class="chip">Incident troubleshooting</span>
+            <span class="chip">Health checks</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Databases</h3>
+          <div class="chips">
+            <span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Flyway</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Projects</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <p class="sec-intro">Platforms built, broken on purpose, and measured. Every number below comes from a documented local run.</p>
+
+      <div class="projects">
+
+        <article class="proj">
+          <div class="proj-top">
+            <h3>Production-Style EKS DevSecOps Platform</h3>
+            <span class="when">Apr 2026 — Nov 2026</span>
+          </div>
+          <p class="stack">Terraform · Kubernetes · Helm · Argo CD · GitHub Actions · GitLab CI/CD · Jenkins · PostgreSQL · Prometheus · Grafana</p>
+          <ul>
+            <li>Designed and locally validated a production-style EKS DevSecOps platform with CI/CD and DevSecOps controls: Maven/Python testing, SonarQube quality gates, Trivy filesystem and container-image scanning, GitOps workflows.</li>
+            <li>Implemented Kubernetes reliability and security: RBAC, readiness/liveness probes, HPA, PDBs, resource limits and least-privilege database access.</li>
+            <li>Validated 42 automated Python and Java tests, fresh PostgreSQL schema migrations with Flyway, database outage recovery without application restart, Kubernetes failure scenarios and container vulnerability remediation.</li>
+            <li>Documented operational runbooks, disaster recovery, cost considerations, architecture decisions and monitoring/alerting procedures.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>42</b><span>automated tests validated</span></div>
+            <div class="stat"><b>2,380 req</b><span>k6 benchmark, 43.27 req/s avg</span></div>
+            <div class="stat"><b>11.74 ms</b><span>p95 latency</span></div>
+            <div class="stat"><b>0</b><span>errors, read workload</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <h3>LaravelOps Platform</h3>
+            <span class="when">Mar 2026 — May 2026</span>
+          </div>
+          <p class="stack">Kubernetes · Kustomize · Helm · Argo CD · GitLab CI/CD · Docker · NGINX Ingress</p>
+          <ul>
+            <li>Containerized a legacy Laravel 6 application with Docker, PHP-FPM, Nginx, Supervisor and Docker Compose, cutting local setup time from 2 hours to under 5 minutes.</li>
+            <li>Built GitLab CI/CD pipelines for YAML linting, Kubernetes manifest validation, Docker image builds, PHPUnit testing, security checks and live <span class="mono">/health</span> smoke validation.</li>
+            <li>Delivered Kubernetes deployments with Kustomize, Helm and Argo CD: Services, ConfigMaps, Secrets, RBAC, probes, resource limits, NGINX Ingress, TLS, rolling updates, namespace isolation, observability runbooks and rollback procedures.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>2 h → &lt;5 min</b><span>local setup time</span></div>
+            <div class="stat"><b>GitOps</b><span>Argo CD delivery</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <h3>Microservices CI/CD Platform</h3>
+            <span class="when">Dec 2025 — Jan 2026</span>
+          </div>
+          <p class="stack">GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
+          <ul>
+            <li>Designed CI/CD pipelines with GitLab CI/CD and GitHub Actions for a three-tier microservices application built with Flask, React and PostgreSQL.</li>
+            <li>Provisioned AWS infrastructure with Terraform across ECS Fargate, ALB, RDS and S3, and automated environment setup with Ansible, Python and Bash.</li>
+            <li>Containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>3-tier</b><span>Flask · React · PostgreSQL</span></div>
+            <div class="stat"><b>Route Academy</b><span>final project</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <h3>Linux Server Configuration Automation with Ansible</h3>
+            <span class="when">Jul 2026</span>
+          </div>
+          <p class="stack">Ansible · Vagrant · VirtualBox · Ubuntu · Nginx</p>
+          <ul>
+            <li>Provisioned a three-node Ubuntu environment with Vagrant/VirtualBox and automated Nginx server configuration with Ansible, including packages, users, services and firewall rules.</li>
+            <li>Validated SSH, networking, service health and firewall configuration, confirming Ansible idempotence with <span class="mono">changed=0</span>, <span class="mono">failed=0</span>, <span class="mono">unreachable=0</span>; documented repeatable runbooks.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>3 nodes</b><span>Ubuntu environment</span></div>
+            <div class="stat"><b>Idempotent</b><span>changed=0 · failed=0</span></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <h3>Advanced MRI Sequence Generation Platform using GANs</h3>
+            <span class="when">Jul 2023 — Jul 2024</span>
+          </div>
+          <p class="stack">Academic project · GAN architectures · Web platform · Grade A+</p>
+          <ul>
+            <li>Built a web-based AI platform for MRI sequence synthesis using GAN architectures.</li>
+            <li>Reached SSIM scores of 0.80–0.85 and reduced generation time from 60 minutes to 10 minutes.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>0.80–0.85</b><span>SSIM score</span></div>
+            <div class="stat"><b>60 → 10 min</b><span>generation time</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>Experience</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="job">
+        <div class="job-head">
+          <h3>Freelance DevOps Engineer</h3>
+          <span class="org">Upwork / Independent Clients</span>
+          <span class="when">May 2025 — Present</span>
+        </div>
+        <div class="where">Remote</div>
+        <ul>
+          <li>Supported DevOps activities across e-commerce and SaaS projects, including CI/CD automation, Dockerized application delivery, Linux server configuration, deployment support and troubleshooting.</li>
+          <li>Assisted with AWS infrastructure configuration and automation using EC2, S3, IAM, VPC and CloudWatch, applying Terraform-based infrastructure practices where applicable.</li>
+          <li>Automated Linux server provisioning, application setup and deployment tasks with Ansible, Bash and Python, reducing repetitive manual configuration.</li>
+          <li>Supported monitoring and troubleshooting with Prometheus, Grafana, centralized logging, application logs, health checks, <span class="mono">journalctl</span> and Kubernetes diagnostic commands.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTS -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>Education &amp; certifications</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="when">Jul 2020 — Jul 2024</div>
+          <h3>Bachelor of Artificial Intelligence</h3>
+          <p class="sub">Kafr El-Sheikh University · Egypt</p>
+          <p class="tagline">GPA 3.5 / 4.0 (Excellent)</p>
+        </div>
+        <div class="card">
+          <div class="when">2025</div>
+          <h3>DevOps Engineering Professional Certificate</h3>
+          <p class="sub">Route Academy</p>
+          <p class="tagline">Professional training</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Let's talk infrastructure.</h2>
+        <p>Open to Cloud/DevOps and IT support roles in Egypt or remote. If you have a platform that needs building, automating or fixing, I'd like to hear about it.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:Mostafa.ElDefrawy28@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+            Mostafa.ElDefrawy28@gmail.com
+          </a>
+          <a class="btn" href="tel:+201554094009">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3A2.5 2.5 0 0 1 17.5 19C10.6 19 5 13.4 5 6.5A2.5 2.5 0 0 1 6.5 3Z"/></svg>
+            +20 155 409 4009
+          </a>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/mostafaeldefrawy/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mostafaeldefrawy</a>
+          <a href="https://gitlab.com/defo14" target="_blank" rel="noopener noreferrer">gitlab.com/defo14</a>
+          <a href="https://github.com/devo1422" target="_blank" rel="noopener noreferrer">github.com/devo1422</a>
+          <span>Cairo, Egypt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mostafa ElDefrawy</span>
+    <span>Cloud &amp; DevOps Engineer · Cairo, Egypt</span>
+  </div>
+</footer>
+
+</body>
+</html>
