@@ -1,5 +1,7 @@
 # Mostafa ElDefrawy — Cloud & DevOps Portfolio
 
+[![CI](https://github.com/mostafaeldefrawy28/mostafa-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/mostafaeldefrawy28/mostafa-portfolio/actions/workflows/ci.yml)
+
 Single-page Cloud & DevOps portfolio for Mostafa ElDefrawy (Cairo, Egypt · open to remote).
 One self-contained HTML file — inline CSS, no build step, no external dependencies — served on Vercel.
 
