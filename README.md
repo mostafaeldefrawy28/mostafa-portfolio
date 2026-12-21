@@ -1,5 +1,31 @@
-# mostafa-portfolio
+# Mostafa ElDefrawy — Cloud & DevOps Portfolio
 
-Single-page Cloud & DevOps portfolio for Mostafa ElDefrawy. One self-contained HTML file (inline CSS, no build step, no external dependencies), served with GitHub Pages.
+Single-page Cloud & DevOps portfolio for Mostafa ElDefrawy (Cairo, Egypt · open to remote).
+One self-contained HTML file — inline CSS, no build step, no external dependencies — served on Vercel.
 
-Live site: https://mostafaeldefrawy28.github.io/mostafa-portfolio/
+**Live site:** https://mostafa-portfolio-defo3.vercel.app/
+
+## What's inside
+
+- **About** — Cloud & DevOps profile focused on AWS, Azure, Kubernetes, Terraform, CI/CD and GitOps
+- **Technical skills** — cloud, containers, IaC, CI/CD, observability, security, systems and databases
+- **Projects** — five platforms with measured results, including a production-style EKS DevSecOps
+  platform (42 automated tests, k6 benchmark), a LaravelOps GitOps platform, and a microservices CI/CD platform
+- **Experience & education** — freelance DevOps work, B.Sc. in Artificial Intelligence,
+  DevOps Engineering Professional Certificate (Route Academy)
+- **Contact** — email, phone, LinkedIn, GitLab and GitHub links on the page
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+# then open http://127.0.0.1:8000/
+```
+
+## Editing
+
+Everything lives in `index.html`. Keep it self-contained (inline CSS/JS only),
+and keep project metrics accurate and defensible.
+
+The downloadable CV (`Mostafa_ElDefrawy_CV.pdf`) is linked from the hero and contact sections,
+and each DevOps project links to its GitLab repository.
