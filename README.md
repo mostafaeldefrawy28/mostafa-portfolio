@@ -30,4 +30,4 @@ Everything lives in `index.html`. Keep it self-contained (inline CSS/JS only),
 and keep project metrics accurate and defensible.
 
 The downloadable CV (`Mostafa_ElDefrawy_CV.pdf`) is linked from the hero and contact sections,
-and each DevOps project links to its GitLab repository.
+and each DevOps project links to its GitHub repository.
