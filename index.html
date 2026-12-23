@@ -538,7 +538,7 @@
           <ul>
             <li>Built Terraform security scanning and AWS governance validation so infrastructure changes are checked for security issues before they are applied.</li>
             <li>Automated AWS cost optimization with Lambda and Infracost, using dry-run automation to surface savings opportunities without making unreviewed changes.</li>
-            <li>Validated the project in GitHub Actions CI, keeping the security and cost checks reproducible on every change.</li>
+            <li>Validated the project in GitHub Actions CI with a blocking Checkov gate reporting zero findings at validation time, keeping the security and cost checks reproducible on every change.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>CI green</b><span>GitHub Actions validated</span></div>
@@ -555,7 +555,7 @@
           <ul>
             <li>Implemented zero-downtime Kubernetes delivery with Argo Rollouts blue-green and canary progressive delivery strategies.</li>
             <li>Used Istio for traffic management during rollouts, so new versions can be promoted gradually or rolled back safely.</li>
-            <li>Delivered the lab through GitOps with Argo CD and Helm, with observability documented for verifying each rollout.</li>
+            <li>Captured local runtime evidence for canary promotion, failure injection, abort and recovery; delivered the lab through GitOps with Argo CD and Helm, with observability documented for verifying each rollout.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>Blue-green</b><span>Argo Rollouts strategy</span></div>
@@ -600,12 +600,12 @@
             <h3>Microservices CI/CD Platform</h3>
             <span class="when">Dec 2025 — Jan 2026</span>
           </div>
-          <p class="stack">GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
+          <p class="stack">React 18 · Vite · Vitest · GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
           <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/microservices-devsecops" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
           <ul>
             <li>Designed CI/CD pipelines with GitLab CI/CD and GitHub Actions for a three-tier microservices application built with Flask, React and PostgreSQL.</li>
             <li>Provisioned AWS infrastructure with Terraform across ECS Fargate, ALB, RDS and S3, and automated environment setup with Ansible, Python and Bash.</li>
-            <li>Containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
+            <li>Migrated the React 18 frontend to Vite with Vitest coverage and zero npm audit findings at validation time; containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>3-tier</b><span>Flask · React · PostgreSQL</span></div>
