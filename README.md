@@ -11,8 +11,8 @@ One self-contained HTML file — inline CSS, no build step, no external dependen
 
 - **About** — Cloud & DevOps profile focused on AWS, Azure, Kubernetes, Terraform, CI/CD and GitOps
 - **Technical skills** — cloud, containers, IaC, CI/CD, observability, security, systems and databases
-- **Projects** — five platforms with measured results, including a production-style EKS DevSecOps
-  platform (42 automated tests, k6 benchmark), a LaravelOps GitOps platform, and a microservices CI/CD platform
+- **Projects** — seven projects, including a production-style EKS DevSecOps
+  platform (42 automated tests, k6 benchmark), [Terraform security & AWS cost optimization](https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization) (Terraform security scanning plus AWS cost optimization automation with Lambda/Infracost, CI validated), [zero-downtime Kubernetes delivery](https://github.com/mostafaeldefrawy28/zero-downtime-kubernetes-delivery) (Argo Rollouts blue-green/canary, Istio, Argo CD, Helm), a LaravelOps GitOps platform, and a microservices CI/CD platform
 - **Experience & education** — freelance DevOps work, B.Sc. in Artificial Intelligence,
   DevOps Engineering Professional Certificate (Route Academy)
 - **Contact** — email, phone, LinkedIn, GitLab and GitHub links on the page
