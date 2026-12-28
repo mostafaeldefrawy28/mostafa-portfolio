@@ -538,6 +538,7 @@
             <li>Implemented Kubernetes reliability and security: RBAC, readiness/liveness probes, HPA, PDBs, resource limits and least-privilege database access.</li>
             <li>Validated 42 automated Python and Java tests, fresh PostgreSQL schema migrations with Flyway, database outage recovery without application restart, Kubernetes failure scenarios and container vulnerability remediation.</li>
             <li>Documented operational runbooks, disaster recovery, cost considerations, architecture decisions and monitoring/alerting procedures.</li>
+            <li>Published a local-validation evidence pack: Terraform formatting, Helm lint/render for dev, staging and prod, 27 Python tests and promtool validation of 32 Prometheus rules, plus a rendered architecture diagram — explicitly local/static evidence, with no AWS EKS runtime claimed.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>42</b><span>automated tests validated</span></div>
@@ -574,10 +575,31 @@
             <li>Implemented zero-downtime Kubernetes delivery with Argo Rollouts blue-green and canary progressive delivery strategies.</li>
             <li>Used Istio for traffic management during rollouts, so new versions can be promoted gradually or rolled back safely.</li>
             <li>Captured local runtime evidence for canary promotion, failure injection, abort and recovery; delivered the lab through GitOps with Argo CD and Helm, with observability documented for verifying each rollout.</li>
+            <li>Verified Istio analysis-driven auto-rollback on a local cluster: at a 50/50 split the injected bad candidate returned HTTP 500, three failed error-rate measurements triggered an Argo Rollouts abort with no operator command, the VirtualService returned to 100% stable traffic, and all 20 follow-up probes returned HTTP 200 from the stable version.</li>
+            <li>Measured it honestly under continuous k6 load (5 req/s for 150 s, 751 requests): the healthy promotion returned only HTTP 200, while the deliberately faulty candidate caused 79 HTTP 500s (10.51%, all from the bad version), including 28 requests that still reached it after the route showed 100/0 — documented as-is, with no zero-downtime guarantee claimed.</li>
           </ul>
           <div class="stats">
-            <div class="stat"><b>Blue-green</b><span>Argo Rollouts strategy</span></div>
-            <div class="stat"><b>Canary</b><span>progressive delivery with Istio</span></div>
+            <div class="stat"><b>20/20</b><span>HTTP 200 probes after auto-rollback</span></div>
+            <div class="stat"><b>751</b><span>k6 requests under continuous load</span></div>
+            <div class="stat"><b>79</b><span>injected HTTP 500s, reported honestly</span></div>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-top">
+            <h3>Kubernetes Monitoring &amp; ELK Stack</h3>
+            <span class="when">Dec 2026</span>
+          </div>
+          <p class="stack">Kubernetes · Prometheus · Grafana · Alertmanager · Elasticsearch · Logstash · Kibana · Fluent Bit · Minikube · Flask</p>
+          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/kubernetes-monitoring-stack" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
+          <ul>
+            <li>Built a local Kubernetes observability platform for a containerized Flask demo: Prometheus metrics and alert rules, provisioned Grafana dashboards, Alertmanager routing, node-exporter and kube-state-metrics.</li>
+            <li>Verified it live on Minikube: all 11 Prometheus scrape targets up, live data in all six Grafana panels, and six alert rules validated with promtool.</li>
+            <li>Verified the full ELK log path end to end: a deliberate HTTP 500 from the demo was collected by Fluent Bit, enriched and tagged by Logstash, indexed in Elasticsearch (<span class="mono">kubernetes-logs-2026.12.26</span>) and found in Kibana Discover, with the query and result captured as evidence.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><b>11</b><span>Prometheus targets up</span></div>
+            <div class="stat"><b>6</b><span>Grafana panels with live data</span></div>
+            <div class="stat"><b>ELK</b><span>log ingestion verified end to end</span></div>
           </div>
         </article>
         <article class="proj">
@@ -618,12 +640,12 @@
             <h3>Microservices CI/CD Platform</h3>
             <span class="when">Dec 2025 — Jan 2026</span>
           </div>
-          <p class="stack">React 18 · Vite · Vitest · GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
+          <p class="stack">React 19 · Vite · Vitest · GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
           <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/microservices-devsecops" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
           <ul>
             <li>Designed CI/CD pipelines with GitLab CI/CD and GitHub Actions for a three-tier microservices application built with Flask, React and PostgreSQL.</li>
             <li>Provisioned AWS infrastructure with Terraform across ECS Fargate, ALB, RDS and S3, and automated environment setup with Ansible, Python and Bash.</li>
-            <li>Migrated the React 18 frontend to Vite with Vitest coverage and zero npm audit findings at validation time; containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
+            <li>Migrated the frontend from Create React App to Vite with Vitest coverage (zero npm audit findings at migration time), then upgraded it to React 19.3.1 with green CI; containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>3-tier</b><span>Flask · React · PostgreSQL</span></div>
