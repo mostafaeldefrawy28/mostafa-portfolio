@@ -11,8 +11,7 @@ One self-contained HTML file — inline CSS, no build step, no external dependen
 
 - **About** — Cloud & DevOps profile focused on AWS, Azure, Kubernetes, Terraform, CI/CD and GitOps
 - **Technical skills** — cloud, containers, IaC, CI/CD, observability, security, systems and databases
-- **Projects** — seven projects, including a production-style EKS DevSecOps
-  platform (42 automated tests, k6 benchmark), [Terraform security & AWS cost optimization](https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization) (Terraform security scanning plus AWS cost optimization automation with Lambda/Infracost, CI validated), [zero-downtime Kubernetes delivery](https://github.com/mostafaeldefrawy28/zero-downtime-kubernetes-delivery) (Argo Rollouts blue-green/canary, Istio, Argo CD, Helm), a LaravelOps GitOps platform, and a microservices CI/CD platform
+- **Projects** — Kubernetes delivery, infrastructure automation, observability and DevSecOps. The project cards link to the [EC2 reporting changes](https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization/pull/8), [Minikube alert delivery test](https://github.com/mostafaeldefrawy28/kubernetes-monitoring-stack/pull/12) and [ECS secret handling changes](https://github.com/mostafaeldefrawy28/microservices-devsecops/pull/38).
 - **Experience & education** — freelance DevOps work, B.Sc. in Artificial Intelligence,
   DevOps Engineering Professional Certificate (Route Academy)
 - **Contact** — email, phone, LinkedIn, GitLab and GitHub links on the page
@@ -29,5 +28,4 @@ python3 -m http.server 8000
 Everything lives in `index.html`. Keep it self-contained (inline CSS/JS only),
 and keep project metrics accurate and defensible.
 
-The downloadable CV (`Mostafa_ElDefrawy_CV.pdf`) is linked from the hero and contact sections,
-and each DevOps project links to its GitHub repository.
+The CV (`Mostafa_ElDefrawy_CV.pdf`) is linked from the hero and contact sections. Both links use a relative path so the PDF works on Vercel and under the GitHub Pages project path.

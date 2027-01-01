@@ -294,6 +294,7 @@
   @media (max-width:420px){
     h1{font-size:2.15rem}
     .btn{padding:10px 16px;font-size:14px}
+    .contact-actions .btn{min-width:0;padding-inline:8px;overflow-wrap:anywhere}
   }
   @media (max-width:520px){
     .hero-actions{gap:10px}
@@ -340,7 +341,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
             Email me
           </a>
-          <a class="btn" href="/Mostafa_ElDefrawy_CV.pdf" download>
+          <a class="btn" href="./Mostafa_ElDefrawy_CV.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Download CV
           </a>
@@ -504,7 +505,7 @@
         <h2>Projects</h2>
         <span class="rule" aria-hidden="true"></span>
       </div>
-      <p class="sec-intro">Platforms built, broken on purpose, and measured. Every number below comes from a documented local run.</p>
+      <p class="sec-intro">I test deployment failures, alert delivery and recovery in local labs. The project links include test results and pull requests for review.</p>
 
       <div class="projects">
         <article class="proj">
@@ -552,16 +553,16 @@
             <h3>Terraform Security &amp; AWS Cost Optimization</h3>
             <span class="when">Dec 2026</span>
           </div>
-          <p class="stack">Terraform · AWS Lambda · Infracost · GitHub Actions</p>
-          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
+          <p class="stack">Terraform · Python · AWS Lambda · EC2 · Checkov · Infracost · GitHub Actions</p>
+          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a> · <a href="https://github.com/mostafaeldefrawy28/terraform-security-aws-cost-optimization/pull/8" target="_blank" rel="noopener noreferrer">EC2 reporting PR #8 ↗</a></p>
           <ul>
-            <li>Built Terraform security scanning and AWS governance validation so infrastructure changes are checked for security issues before they are applied.</li>
-            <li>Automated AWS cost optimization with Lambda and Infracost, using dry-run automation to surface savings opportunities without making unreviewed changes.</li>
-            <li>Validated the project in GitHub Actions CI with a blocking Checkov gate reporting zero findings at validation time, keeping the security and cost checks reproducible on every change.</li>
+            <li>Built a Python Lambda cost report that runs in dry-run mode by default. Fixed EC2 pagination so the report counts every instance and lists those eligible for automatic shutdown separately.</li>
+            <li>Verified the fix with 12 mocked tests. A two-page test returned three instances, including one eligible for shutdown.</li>
+            <li>Added a blocking Checkov gate to GitHub Actions. The Terraform scan recorded 218 passes, zero failures and 37 documented skips.</li>
           </ul>
           <div class="stats">
-            <div class="stat"><b>CI green</b><span>GitHub Actions validated</span></div>
-            <div class="stat"><b>Dry-run</b><span>cost optimization automation</span></div>
+            <div class="stat"><b>12</b><span>mocked Lambda tests passed</span></div>
+            <div class="stat"><b>218</b><span>Checkov checks passed</span></div>
           </div>
         </article>
         <article class="proj">
@@ -570,18 +571,18 @@
             <span class="when">Dec 2026</span>
           </div>
           <p class="stack">Kubernetes · Argo Rollouts · Istio · Argo CD · Helm</p>
-          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/zero-downtime-kubernetes-delivery" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
+          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/zero-downtime-kubernetes-delivery" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a> · <a href="https://github.com/mostafaeldefrawy28/zero-downtime-kubernetes-delivery/blob/5f400a808564fa898a4307de1e11291eeab48f82/docs/evidence/k6/guarded/README.md" target="_blank" rel="noopener noreferrer">Canary test results ↗</a></p>
           <ul>
             <li>Implemented zero-downtime Kubernetes delivery with Argo Rollouts blue-green and canary progressive delivery strategies.</li>
             <li>Used Istio for traffic management during rollouts, so new versions can be promoted gradually or rolled back safely.</li>
             <li>Captured local runtime evidence for canary promotion, failure injection, abort and recovery; delivered the lab through GitOps with Argo CD and Helm, with observability documented for verifying each rollout.</li>
             <li>Verified Istio analysis-driven auto-rollback on a local cluster: at a 50/50 split the injected bad candidate returned HTTP 500, three failed error-rate measurements triggered an Argo Rollouts abort with no operator command, the VirtualService returned to 100% stable traffic, and all 20 follow-up probes returned HTTP 200 from the stable version.</li>
-            <li>Measured it honestly under continuous k6 load (5 req/s for 150 s, 751 requests): the healthy promotion returned only HTTP 200, while the deliberately faulty candidate caused 79 HTTP 500s (10.51%, all from the bad version), including 28 requests that still reached it after the route showed 100/0 — documented as-is, with no zero-downtime guarantee claimed.</li>
+            <li>In a 751-request k6 run, the faulty candidate returned 79 errors. Of those, 28 requests reached it after the route showed 100% stable traffic.</li>
+            <li>In a separate test, I extended the preflight to 20 probes. Probe 11 caught the fault and Argo Rollouts aborted at 0% canary traffic. All 301 gateway requests returned HTTP 200, compared with four failures in the original ten-probe test.</li>
           </ul>
           <div class="stats">
             <div class="stat"><b>20/20</b><span>HTTP 200 probes after auto-rollback</span></div>
-            <div class="stat"><b>751</b><span>k6 requests under continuous load</span></div>
-            <div class="stat"><b>79</b><span>injected HTTP 500s, reported honestly</span></div>
+            <div class="stat"><b>301/301</b><span>HTTP 200 responses with preflight checks</span></div>
           </div>
         </article>
         <article class="proj">
@@ -590,10 +591,12 @@
             <span class="when">Dec 2026</span>
           </div>
           <p class="stack">Kubernetes · Prometheus · Grafana · Alertmanager · Elasticsearch · Logstash · Kibana · Fluent Bit · Minikube · Flask</p>
-          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/kubernetes-monitoring-stack" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
+          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/kubernetes-monitoring-stack" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a> · <a href="https://github.com/mostafaeldefrawy28/kubernetes-monitoring-stack/pull/12" target="_blank" rel="noopener noreferrer">Alert delivery PR #12 ↗</a></p>
           <ul>
             <li>Built a local Kubernetes observability platform for a containerized Flask demo: Prometheus metrics and alert rules, provisioned Grafana dashboards, Alertmanager routing, node-exporter and kube-state-metrics.</li>
             <li>Verified it live on Minikube: all 11 Prometheus scrape targets up, live data in all six Grafana panels, and six alert rules validated with promtool.</li>
+            <li>Combined metrics across two Gunicorn workers. All 25 scrapes counted 80 HTTP 500 responses. GitHub Actions now runs this regression test.</li>
+            <li>Timed the alert on Minikube. Prometheus fired at 150 seconds. The webhook received Alertmanager notifications at 166 seconds for firing and 344 seconds for resolution. Both requests returned HTTP 200.</li>
             <li>Verified the full ELK log path end to end: a deliberate HTTP 500 from the demo was collected by Fluent Bit, enriched and tagged by Logstash, indexed in Elasticsearch (<span class="mono">kubernetes-logs-2026.12.26</span>) and found in Kibana Discover, with the query and result captured as evidence.</li>
           </ul>
           <div class="stats">
@@ -640,11 +643,12 @@
             <h3>Microservices CI/CD Platform</h3>
             <span class="when">Dec 2025 — Jan 2026</span>
           </div>
-          <p class="stack">React 19 · Vite · Vitest · GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · ALB · RDS · S3 · Ansible · Kubernetes · Kubesec</p>
-          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/microservices-devsecops" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a></p>
+          <p class="stack">React 19 · Vite · Vitest · GitLab CI/CD · GitHub Actions · Terraform · AWS ECS Fargate · Secrets Manager · IAM · RDS · Kubernetes</p>
+          <p class="proj-link"><a href="https://github.com/mostafaeldefrawy28/microservices-devsecops" target="_blank" rel="noopener noreferrer">View the project on GitHub ↗</a> · <a href="https://github.com/mostafaeldefrawy28/microservices-devsecops/pull/38" target="_blank" rel="noopener noreferrer">ECS secret handling PR #38 ↗</a></p>
           <ul>
             <li>Designed CI/CD pipelines with GitLab CI/CD and GitHub Actions for a three-tier microservices application built with Flask, React and PostgreSQL.</li>
-            <li>Provisioned AWS infrastructure with Terraform across ECS Fargate, ALB, RDS and S3, and automated environment setup with Ansible, Python and Bash.</li>
+            <li>Defined ECS Fargate, ALB, RDS and S3 resources in Terraform. Configured the backend task to reference an AWS Secrets Manager secret for the database password and scoped access to its execution role.</li>
+            <li>Verified the generated task definitions with synthetic inputs. Four backend tests passed against local PostgreSQL 15, and the health endpoint returned HTTP 200 with separate connection fields.</li>
             <li>Migrated the frontend from Create React App to Vite with Vitest coverage (zero npm audit findings at migration time), then upgraded it to React 19.3.1 with green CI; containerized services with Docker Compose and deployed Kubernetes workloads using Deployments, Services, readiness probes, rolling updates and Kubesec manifest scanning for repeatable, secure deployments.</li>
           </ul>
           <div class="stats">
@@ -739,7 +743,7 @@
           </a>
         </div>
         <div class="contact-links">
-          <a href="/Mostafa_ElDefrawy_CV.pdf" download>Download CV (PDF)</a>
+          <a href="./Mostafa_ElDefrawy_CV.pdf" download>Download CV (PDF)</a>
           <a href="https://www.linkedin.com/in/mostafaeldefrawy/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mostafaeldefrawy</a>
           <a href="https://gitlab.com/defo14" target="_blank" rel="noopener noreferrer">gitlab.com/defo14</a>
           <a href="https://github.com/mostafaeldefrawy28" target="_blank" rel="noopener noreferrer">github.com/mostafaeldefrawy28</a>
